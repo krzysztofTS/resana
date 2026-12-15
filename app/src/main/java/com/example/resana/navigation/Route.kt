@@ -9,6 +9,9 @@ sealed interface Route : NavKey {
     data object Catalog : Route
 
     @Serializable
+    data class Login : Route // Nowa trasa dla logowania
+
+    @Serializable
     data class ExerciseDetail(val exerciseId: String) : Route
 
     @Serializable
