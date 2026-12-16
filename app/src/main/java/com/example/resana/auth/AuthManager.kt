@@ -1,6 +1,9 @@
 package com.example.resana.auth
 
 import com.example.resana.model.User
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 
 /**
  * Zarządza stanem autoryzacji użytkownika w aplikacji.
@@ -21,7 +24,3 @@ object AuthManager {
         return _currentUser.value != null
     }
 }
-
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow

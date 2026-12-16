@@ -3,9 +3,8 @@ package com.example.resana.ui.login
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.resana.auth.AuthManager
-import com.example.resana.model.User
 import com.example.resana.network.AuthRepository
-import kotlinx.coroutines.delay
+import com.example.resana.network.AuthRepositoryImpl
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -16,14 +15,14 @@ data class LoginUiState(
     val password: String = "",
     val isLoading: Boolean = false,
     val errorMessage: String? = null,
-    val isSuccess: Boolean = false
+    val isSuccess: Boolean = false,
 )
 
-class LoginViewModel : ViewModel() {
+class LoginViewModel(
+    private val authRepository: AuthRepository = AuthRepositoryImpl()
+) : ViewModel() {
     private val _uiState = MutableStateFlow(LoginUiState())
     val uiState: StateFlow<LoginUiState> = _uiState.asStateFlow()
-
-    private val authRepository = AuthRepository()
 
     fun onUsernameChange(username: String) {
         _uiState.value = _uiState.value.copy(username = username)
@@ -31,6 +30,10 @@ class LoginViewModel : ViewModel() {
 
     fun onPasswordChange(password: String) {
         _uiState.value = _uiState.value.copy(password = password)
+    }
+
+    fun resetState() {
+        _uiState.value = LoginUiState()
     }
 
     fun onLoginClick() {

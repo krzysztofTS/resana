@@ -60,39 +60,27 @@ fun AppNavigation() {
                     )
                 }
                 is Route.AdminPanel -> {
-                    if (!AuthManager.isLoggedIn()) {
-                        backStack.add(Route.Login)
-                    } else {
-                        AdminPanelScreen(
-                            onNavigateBack = { if (backStack.size > 1) backStack.removeAt(backStack.lastIndex) },
-                            onNavigateToEditExercise = { exerciseId ->
-                                backStack.add(Route.EditExercise(exerciseId))
-                            },
-                            onNavigateToEditWorkoutPlan = { planId ->
-                                backStack.add(Route.EditWorkoutPlan(planId))
-                            }
-                        )
-                    }
+                    AdminPanelScreen(
+                        onNavigateBack = { if (backStack.size > 1) backStack.removeAt(backStack.lastIndex) },
+                        onNavigateToEditExercise = { exerciseId ->
+                            backStack.add(Route.EditExercise(exerciseId))
+                        },
+                        onNavigateToEditWorkoutPlan = { planId ->
+                            backStack.add(Route.EditWorkoutPlan(planId))
+                        }
+                    )
                 }
                 is Route.EditExercise -> {
-                    if (!AuthManager.isLoggedIn()) {
-                        backStack.add(Route.Login)
-                    } else {
-                        EditExerciseScreen(
-                            exerciseId = key.exerciseId,
-                            onNavigateBack = { if (backStack.size > 1) backStack.removeAt(backStack.lastIndex) }
-                        )
-                    }
+                    EditExerciseScreen(
+                        exerciseId = key.exerciseId,
+                        onNavigateBack = { if (backStack.size > 1) backStack.removeAt(backStack.lastIndex) }
+                    )
                 }
                 is Route.EditWorkoutPlan -> {
-                    if (!AuthManager.isLoggedIn()) {
-                        backStack.add(Route.Login)
-                    } else {
-                        EditWorkoutPlanScreen(
-                            planId = key.planId,
-                            onNavigateBack = { if (backStack.size > 1) backStack.removeAt(backStack.lastIndex) }
-                        )
-                    }
+                    EditWorkoutPlanScreen(
+                        planId = key.planId,
+                        onNavigateBack = { if (backStack.size > 1) backStack.removeAt(backStack.lastIndex) }
+                    )
                 }
                 is Route.ActiveWorkout -> {
                     ActiveWorkoutScreen(
@@ -103,7 +91,15 @@ fun AppNavigation() {
                 is Route.Login -> {
                     LoginScreen(
                         onLoginSuccess = {
+                            if (backStack.isNotEmpty() && backStack.last() == Route.Login) {
+                                backStack.removeAt(backStack.lastIndex)
+                            }
                             backStack.add(Route.AdminPanel)
+                        },
+                        onNavigateBack = {
+                            if (backStack.size > 1) {
+                                backStack.removeAt(backStack.lastIndex)
+                            }
                         }
                     )
                 }

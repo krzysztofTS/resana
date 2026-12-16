@@ -4,16 +4,23 @@ import com.example.resana.model.User
 import kotlinx.coroutines.delay
 
 /**
- * Repozytorium odpowiedzialne za operacje autoryzacji.
+ * Interfejs dla operacji autoryzacji.
+ */
+interface AuthRepository {
+    suspend fun login(username: String, password: String): Result<User>
+}
+
+/**
+ * Implementacja repozytorium odpowiedzialnego za operacje autoryzacji.
  * Obecnie symuluje komunikację z serwerem.
  */
-class AuthRepository {
+class AuthRepositoryImpl : AuthRepository {
 
     /**
      * Loguje użytkownika na podstawie danych wejściowych.
      * Symuluje opóźnienie sieciowe i zwraca użytkownika, jeśli dane są poprawne.
      */
-    suspend fun login(username: String, password: String): Result<User> {
+    override suspend fun login(username: String, password: String): Result<User> {
         delay(1000) // Symulacja opóźnienia sieciowego
 
         // Symulacja prostej logiki serwera
