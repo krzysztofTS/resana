@@ -1,6 +1,8 @@
 package com.example.resana.ui.admin
 
 import com.example.resana.MainCoroutineRule
+import com.example.resana.auth.AuthManager
+import com.example.resana.model.User
 import com.example.resana.repository.InMemoryExerciseRepository
 import com.example.resana.repository.InMemoryWorkoutPlanRepository
 import kotlinx.coroutines.ExperimentalCoroutinesApi

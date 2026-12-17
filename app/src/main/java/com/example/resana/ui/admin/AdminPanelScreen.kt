@@ -29,6 +29,7 @@ import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.FitnessCenter
 import androidx.compose.material.icons.filled.FormatListBulleted
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Logout
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -67,8 +68,10 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.AsyncImage
+import com.example.resana.auth.AuthManager
 import com.example.resana.model.Difficulty
 import com.example.resana.model.Exercise
 import com.example.resana.model.MediaType
@@ -142,6 +145,19 @@ fun AdminPanelScreen(
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                             contentDescription = "Powrót"
+                        )
+                    }
+                },
+                actions = {
+                    IconButton(onClick = {
+                        AuthManager.logout()
+                        // Navigate back to login screen by navigating back multiple times
+                        // This assumes we're in a navigation stack that can go back to login
+                        onNavigateBack()
+                    }) {
+                        Icon(
+                            imageVector = Icons.Default.Logout,
+                            contentDescription = "Wyloguj"
                         )
                     }
                 },
